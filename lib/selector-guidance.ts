@@ -3,6 +3,11 @@
 // extend that matrix or imply that every listed product suits every environment.
 export type SelectorGuidance = { chooseFor: string; notes: string[]; revision: string; page: number };
 export const selectorGuidance: Record<string, SelectorGuidance> = {
+  'bondtite-ultra-strength': {
+    chooseFor: 'High-impact epoxy bonding across metals, ceramics, wood, leather, rubber, marble and glass.',
+    notes: ['Mix equal volumes of Part A resin and Part B hardener for two minutes. Clamp the assembly for 4 hours and leave it for 24 hours to achieve optimum strength.', 'Not suitable for PE or PP plastics, continuous wet exposure, water immersion, or short-term heat exposure above 150°C.'],
+    revision: 'TDS v01 · 15.10.2026', page: 1,
+  },
   'bondtite-white-paste': {
     chooseFor: 'Bonding dissimilar materials where a white finish is needed, including construction, marble and inlay work.',
     notes: ['Two-part filled epoxy: mix equal volumes thoroughly for one minute. Pot life is 60–80 minutes at 25°C; clamp for 4–6 hours and allow 24 hours for full cure.', 'Use clean, dry surfaces. Not for PE/PP plastics or short-term heat exposure above 150°C.'],

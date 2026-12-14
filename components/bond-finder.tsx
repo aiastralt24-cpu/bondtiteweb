@@ -9,6 +9,7 @@ import { advisorTasks, type TaskId } from '@/lib/advisor-tasks';
 import { compatibleMaterials, matchingProducts, selectorMaterials, selectorMaterialLabel, selectorProductSlug } from '@/lib/product-selector';
 import { selectorGuidance } from '@/lib/selector-guidance';
 import { tdsDocuments } from '@/lib/documents';
+import { matchesProductQuery } from '@/lib/product-search';
 import type { BondFinderData } from '@/lib/types';
 
 const storageKey = 'bondtite-selector-v2';
@@ -21,6 +22,7 @@ export function BondFinder({ finder, embedded = false }: { finder: BondFinderDat
   const [first, setFirst] = useState('');
   const [second, setSecond] = useState('');
   const [step, setStep] = useState(0);
+  const [productQuery, setProductQuery] = useState('');
   const [restored, setRestored] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -46,6 +48,9 @@ export function BondFinder({ finder, embedded = false }: { finder: BondFinderDat
 
   const task = advisorTasks.find(item => item.id === taskId);
   const results = matchingProducts(first, second);
+  const directMatches = productQuery.trim()
+    ? catalogProducts.filter(product => matchesProductQuery(product, productQuery)).slice(0, 6)
+    : [];
   const secondOptions = compatibleMaterials(first).map(value => ({ value, label: selectorMaterialLabel(value) }));
   const pairLabel = `${selectorMaterialLabel(first)} + ${selectorMaterialLabel(second)}`;
   const contact = '/contact?request=product-selection&project=' + encodeURIComponent(`Task: ${task?.label || 'Choose by materials'}\nSurfaces: ${pairLabel}\nApplication: Bonding`);
@@ -66,6 +71,18 @@ export function BondFinder({ finder, embedded = false }: { finder: BondFinderDat
 
   return <section id={embedded ? "product-finder" : undefined} className={`task-advisor${embedded ? " task-advisor--home" : ""}`} aria-label={finder.title}><div className="container">
     <header className="task-advisor__intro">{!embedded && <span className="mono">Bondtite product advisor</span>}<Title>Find the right bond.</Title><p>Choose your materials. Compare products for your job.</p></header>
+    <div className="task-advisor__direct-search" role="search" aria-label="Search products directly">
+      <label htmlFor="advisor-product-search">Already know the product?</label>
+      <div className="task-advisor__direct-search-field">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg>
+        <input id="advisor-product-search" type="search" value={productQuery} onChange={event => setProductQuery(event.target.value)} placeholder="Search by product name" autoComplete="off" aria-controls="advisor-product-results" aria-expanded={Boolean(productQuery.trim())} />
+      </div>
+      {productQuery.trim() && <div className="task-advisor__direct-results" id="advisor-product-results" aria-live="polite">
+        {directMatches.length ? directMatches.map(product => <Link key={product.id} href={getProductPath(product)}>
+          <span>{product.label}</span><small>{product.category}</small>
+        </Link>) : <p>No products found. Try another name or <Link href="/products">browse all products</Link>.</p>}
+      </div>}
+    </div>
     <div className="task-advisor__workspace">
       <ol className="task-advisor__steps" aria-label="Your progress">{['Job', 'Materials', 'Products'].map((label, index) => <li key={label} aria-current={step === index ? 'step' : undefined} className={index < step ? 'is-complete' : ''}><span aria-hidden="true">{index < step ? '✓' : index + 1}</span>{label}</li>)}</ol>
       <div className="task-advisor__panel">
@@ -97,7 +114,7 @@ export function BondFinder({ finder, embedded = false }: { finder: BondFinderDat
                   {product ? <Link className="button button--primary" href={getProductPath(product)}>View product</Link> : <Link className="button button--primary" href={`${contact}&product=${encodeURIComponent(result.name)}`}>Enquire about this product</Link>}
                 </div>
               </div>
-              {guidance && source ? <div className="task-advisor__conditions"><h4>Application conditions</h4><ul>{guidance.notes.map(note => <li key={note}>{note}</li>)}</ul><a className="task-advisor__source" href={`${source.source}#page=${guidance.page}`} target="_blank" rel="noreferrer">{guidance.revision} · Read technical data sheet</a></div> : <p className="task-advisor__selection-note">Technical application guidance is not yet available here. <Link href={`${contact}&product=${encodeURIComponent(result.name)}`}>Request technical advice</Link></p>}
+              {guidance && source ? <div className="task-advisor__conditions"><h4>Application conditions</h4><ul>{guidance.notes.map(note => <li key={note}>{note}</li>)}</ul>{source.source.startsWith('http') ? <a className="task-advisor__source" href={`${source.source}#page=${guidance.page}`} target="_blank" rel="noreferrer">{guidance.revision} · Read technical data sheet</a> : product ? <Link className="task-advisor__source" href={getProductPath(product)}>{guidance.revision} · Product details and TDS</Link> : <span className="task-advisor__source">{guidance.revision}</span>}</div> : <p className="task-advisor__selection-note">Technical application guidance is not yet available here. <Link href={`${contact}&product=${encodeURIComponent(result.name)}`}>Request technical advice</Link></p>}
             </article></li>;
           })}</ol>
           <Link className="task-advisor__human" href={contact}>Have a question? Talk to our team</Link>

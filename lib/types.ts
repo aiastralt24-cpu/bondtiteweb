@@ -17,8 +17,15 @@ export type Product = {
   image: string;
   imageAlt: string;
   imageTone?: "pack" | "box" | "tube" | "spray" | "square";
+  galleryImages?: ProductGalleryImage[];
   reason: string;
   bestFor: string[];
+};
+
+export type ProductGalleryImage = {
+  src: string;
+  alt: string;
+  label: string;
 };
 
 export type FinderOption = {

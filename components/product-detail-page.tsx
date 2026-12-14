@@ -8,6 +8,7 @@ import { hasDownloadableTds } from "@/lib/documents";
 import { TdsDownload } from "@/components/tds-download";
 import Link from "next/link";
 import { ProductPack } from "@/components/product-pack";
+import { ProductGallery } from "@/components/product-gallery";
 import { catalogProducts, getProductPath, type CatalogProduct, type ProductCategory } from "@/lib/products";
 import { formatPackSizes, productCardDescription } from "@/lib/product-format";
 
@@ -56,7 +57,7 @@ export function ProductDetailPage({ category, product }: { category: ProductCate
   return <main id="main-content" tabIndex={-1} className="product-story product-story--split">
     <nav className="container hydra-breadcrumbs breadcrumbs" aria-label="Breadcrumb"><Link href="/products">Products</Link><Link href={`/products/${category.slug}`}>{category.label}</Link><span aria-current="page">{product.label}</span></nav>
     <section className="product-split container" aria-labelledby="product-title">
-      <div className="product-split__visual"><ProductPack product={product} priority normalized />{totalGem&&<details className="total-gem-carton"><summary>View the 1.8 kg carton</summary><Image src="/assets/products/bondtite-total-gem-carton.png" alt="Bondtite Total Gem 1.8 kg outer carton" width={420} height={328} style={{maxWidth:"100%",height:"auto"}}/></details>}</div>
+      <div className={`product-split__visual${product.galleryImages?.length ? " product-split__visual--gallery" : ""}`}>{product.galleryImages?.length ? <ProductGallery images={product.galleryImages} name={product.name} /> : <ProductPack product={product} priority normalized />}{totalGem&&<details className="total-gem-carton"><summary>View the 1.8 kg carton</summary><Image src="/assets/products/bondtite-total-gem-carton.png" alt="Bondtite Total Gem 1.8 kg outer carton" width={420} height={328} style={{maxWidth:"100%",height:"auto"}}/></details>}</div>
       <div className="product-split__content">
         <span className="mono">Bondtite · {hydra ? "Wood adhesive" : category.label}</span>
         <h1 id="product-title">{product.label}</h1>

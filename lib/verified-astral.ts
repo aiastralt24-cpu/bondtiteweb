@@ -8,6 +8,22 @@ export type VerifiedAstralDetail = {
 };
 
 export const verifiedAstralDetails: Record<string, VerifiedAstralDetail> = {
+  // Checked against the user-supplied Ultra Strength TDS and product page.
+  "bondtite-ultra-strength": {
+    summary: "Bondtite Ultra Strength is a room-temperature curing, two-component epoxy for high-impact bonds across metals, ceramics, wood, leather, rubber, marble, granite and glass.",
+    packTypes: "90 g, 180 g, 450 g, 1.8 kg sets",
+    steps: [
+      "Ensure the surfaces are clean, dry and free from oil, wax and paint.",
+      "Roughen smooth surfaces by sandblasting or sanding with emery cloth.",
+      "Clean glass and ceramic surfaces with soap and water, rinse and let them dry.",
+      "Pre-fit the parts. Measure equal volumes of Part A resin and Part B hardener.",
+      "Mix the resin and hardener thoroughly for two minutes, then apply as required.",
+      "Clamp both surfaces for 4 hours. Leave the assembly for 24 hours to achieve optimum strength."
+    ],
+    features: ["7× impact resistance", "Enhanced flexibility after curing", "Excellent wetting and spreading properties", "Low viscosity for easier mixing and smooth application", "Hybrid technology", "Higher water and all-weather resistance", "UV resistance for exterior applications", "High-temperature performance up to 85–90°C"],
+    shelfLife: "2 years from the date of manufacturing.",
+    storage: "Store in a dry place at 2–40°C."
+  },
   "bondtite-pro": {
     summary: "BONDTITE PRO is a new-generation, high-performance, room temperature curing, two-component epoxy adhesive system.",
     packTypes: "90 gm 180 gm 450 gm 1.8 kg",

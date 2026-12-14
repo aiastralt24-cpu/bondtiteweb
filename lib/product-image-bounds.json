@@ -40,20 +40,20 @@
     "cropHeight": 406
   },
   "/assets/products/bondtite-foambond.png": {
-    "width": 1211,
-    "height": 1600,
-    "left": 115,
-    "top": 138,
-    "cropWidth": 990,
-    "cropHeight": 1342
+    "width": 500,
+    "height": 500,
+    "left": 56,
+    "top": 44,
+    "cropWidth": 388,
+    "cropHeight": 414
   },
   "/assets/products/bondtite-multibond.png": {
-    "width": 1366,
-    "height": 1600,
-    "left": 200,
-    "top": 149,
-    "cropWidth": 966,
-    "cropHeight": 1322
+    "width": 500,
+    "height": 500,
+    "left": 57,
+    "top": 44,
+    "cropWidth": 386,
+    "cropHeight": 412
   },
   "/assets/products/bondtite-quik-spray.png": {
     "width": 388,
@@ -80,12 +80,12 @@
     "cropHeight": 594
   },
   "/assets/products/bondtite-multifix-pack.png": {
-    "width": 433,
-    "height": 1600,
-    "left": 114,
-    "top": 48,
-    "cropWidth": 213,
-    "cropHeight": 1499
+    "width": 500,
+    "height": 500,
+    "left": 174,
+    "top": 35,
+    "cropWidth": 153,
+    "cropHeight": 436
   },
   "/assets/products/bondtite-fast-and-clear-pack.png": {
     "width": 1600,
@@ -186,26 +186,26 @@
   "/assets/products/bondtite-metallic-official.png": {
     "width": 500,
     "height": 500,
-    "left": 76,
-    "top": 180,
-    "cropWidth": 331,
-    "cropHeight": 149
+    "left": 0,
+    "top": 148,
+    "cropWidth": 460,
+    "cropHeight": 204
   },
   "/assets/products/bondtite-white-paste-official.png": {
     "width": 500,
     "height": 500,
-    "left": 74,
-    "top": 179,
-    "cropWidth": 334,
-    "cropHeight": 151
+    "left": 0,
+    "top": 148,
+    "cropWidth": 461,
+    "cropHeight": 204
   },
   "/assets/products/bondtite-wood-official.jpg": {
     "width": 500,
     "height": 500,
-    "left": 14,
-    "top": 162,
-    "cropWidth": 423,
-    "cropHeight": 184
+    "left": 0,
+    "top": 148,
+    "cropWidth": 462,
+    "cropHeight": 205
   },
   "/assets/products/clearbond-official.png": {
     "width": 500,

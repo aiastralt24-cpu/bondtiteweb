@@ -61,6 +61,7 @@ export type ProductSeed = {
   sourceUrl: string;
   image?: string;
   imageTone?: Product["imageTone"];
+  galleryImages?: Product["galleryImages"];
   summary?: string;
   meta?: string;
   substrates?: string[];
@@ -370,6 +371,33 @@ const sourceProducts: ProductSeed[] = [
     imageTone: "square",
     summary: "Super Strength is listed under epoxy adhesives in the official Bondtite product workbook.",
     substrates: ["Mixed substrates", "Repair applications"]
+  },
+  {
+    name: "BONDTITE ULTRA STRENGTH",
+    categorySlug: "epoxy-adhesives",
+    chemistry: "Epoxy",
+    sourceUrl: "https://adhesive.kwebmaker.co.in/bondtite-ultra-strength.html",
+    image: "/assets/products/bondtite-ultra-strength-180g.png",
+    imageTone: "square",
+    galleryImages: [
+      { src: "/assets/products/bondtite-ultra-strength-180g.png", alt: "Bondtite Ultra Strength 180 g epoxy adhesive carton", label: "180 g carton" },
+      { src: "/assets/products/bondtite-ultra-strength-1-8kg.png", alt: "Bondtite Ultra Strength 1.8 kg epoxy adhesive carton", label: "1.8 kg carton" },
+      { src: "/assets/products/bondtite-ultra-strength-parts-a-b.png", alt: "Bondtite Ultra Strength Part A resin and Part B hardener bottles", label: "Resin and hardener" }
+    ],
+    summary: "Two-component epoxy for high-impact bonds across metal, ceramic, wood, leather, rubber, marble, granite and glass.",
+    meta: "Epoxy · 4-hour set",
+    substrates: ["Metal", "Ceramic", "Wood", "Leather", "Rubber", "Marble", "Granite", "Glass"],
+    applications: ["Wood-to-wood bonding", "Wood-to-marble bonding", "Marble and granite fixing", "Exterior marble fixing"],
+    settingTime: "4 hours",
+    clampTime: "4 hours",
+    waterRating: "Higher water resistance; not for continuous wet exposure or water immersion.",
+    packTypes: "90 g, 180 g, 450 g, 1.8 kg sets",
+    limitations: ["Does not bond polyethylene (PE) or polypropylene (PP) plastics.", "Not suitable for short-term heat exposure above 150°C.", "Not suitable for continuously wet areas or water immersion."],
+    faqs: [
+      { question: "What is Bondtite Ultra Strength used for?", answer: "It is a two-component epoxy adhesive for similar and dissimilar materials including metals, ceramics, wood, leather, rubber, marble and glass." },
+      { question: "How long should the bond be clamped?", answer: "Clamp both surfaces for 4 hours. Leave the assembly for 24 hours to achieve optimum strength." },
+      { question: "Which pack sizes are available?", answer: "The TDS lists 90 g, 180 g, 450 g and 1.8 kg sets." }
+    ]
   },
   {
     name: "BONDTITE STRONG AND CLEAR",
@@ -980,6 +1008,7 @@ export const catalogProducts: CatalogProduct[] = sourceProducts.filter(seed => i
     label: product.name.replace(/^BONDTITE\s+/i, "").replace(/^Bondtite\s+/i, ""),
     meta: product.meta ?? category,
     image: product.image ?? fallbackImage(product.categorySlug),
+    galleryImages: product.galleryImages,
     imageAlt: `${product.name} product image`,
     imageTone: product.imageTone ?? "square",
     reason: verified.summary ?? product.summary ?? `${product.name} is listed in the official Bondtite product workbook.`,
