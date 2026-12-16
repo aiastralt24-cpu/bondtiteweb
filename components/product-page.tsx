@@ -6,7 +6,7 @@ import Link from "next/link";
 import {useStateMotion} from '@/components/use-state-motion';
 import { useMemo, useRef, useState } from "react";
 import { ProductPack } from "@/components/product-pack";
-import { catalogProducts, getProductPath, productCategories, productMatchesCategory } from "@/lib/products";
+import { catalogProducts, getProductPath, productCategories, productMatchesCategory, type CatalogProduct } from "@/lib/products";
 import { formatPackSizes, productCardDescription } from "@/lib/product-format";
 
 const categoryLabels: Record<string, string> = {
@@ -15,10 +15,9 @@ const categoryLabels: Record<string, string> = {
   cyanoacrylates: "Instant adhesives", "stone-care": "Stone care",
   "sprayable-rubber-adhesives": "Spray adhesives"
 };
-const applications = [...new Set(catalogProducts.flatMap(product => product.applications))].sort();
 const materials = ["All materials", "Wood", "Laminate", "Metal", "Plastic", "Glass", "Stone", "Ceramic", "Foam", "Leather", "Rubber"];
 
-export function ProductPage() {
+export function ProductPage({ products = catalogProducts, seoOverrides }: { products?: CatalogProduct[]; seoOverrides?: { h1Override?: string; leadOverride?: string } }) {
   const [category, setCategory] = useState("all");
   const [application, setApplication] = useState("all");
   const [material, setMaterial] = useState("All materials");
@@ -26,15 +25,16 @@ export function ProductPage() {
   const [sort, setSort] = useState("Recommended");
   const [compare, setCompare] = useState<string[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
-  const visibleProducts = useMemo(() => catalogProducts
+  const applications = [...new Set(products.flatMap(product => product.applications))].sort();
+  const visibleProducts = useMemo(() => products
     .filter(product => category === "all" || productMatchesCategory(product,category))
     .filter(product => application === "all" || product.applications.includes(application))
     .filter(product => material === "All materials" || matchesMaterial(product,material))
     .filter(product => matchesProductQuery(product,query))
-    .sort((a, b) => sort === "A-Z" ? a.name.localeCompare(b.name) : a.rank - b.rank), [category, application, material, query, sort]);
+    .sort((a, b) => sort === "A-Z" ? a.name.localeCompare(b.name) : a.rank - b.rank), [products, category, application, material, query, sort]);
   const resultsMotion=useRef<HTMLDivElement>(null);
   useStateMotion(resultsMotion,visibleProducts.map(product=>product.id).join('|'));
-  const selected = catalogProducts.filter(product => compare.includes(product.id));
+  const selected = products.filter(product => compare.includes(product.id));
   function toggleCompare(id: string) {
     setCompare(current => current.includes(id) ? current.filter(item => item !== id) : current.length < 3 ? [...current, id] : current);
   }
@@ -44,9 +44,9 @@ export function ProductPage() {
     <header className="range-browser__hero"><div className="container range-browser__intro">
         <div className="range-browser__hero-copy">
           <span className="mono">The Bondtite range / By Astral</span>
-          <h1>Made for your<br /><span>kind of work.</span></h1>
-          <p>From furniture that lasts to everyday fixes. Find the right bond for what you’re making.</p>
-          <a className="range-browser__browse" href="#catalog">Explore all {catalogProducts.length} products </a>
+          <h1>{seoOverrides?.h1Override || <>Made for your<br /><span>kind of work.</span></>}</h1>
+          <p>{seoOverrides?.leadOverride || "From furniture that lasts to everyday fixes. Find the right bond for what you’re making."}</p>
+          <a className="range-browser__browse" href="#catalog">Explore all {products.length} products </a>
         </div>
         <div className="range-browser__showcase" aria-label="Explore the Bondtite range">
           <span className="range-browser__showcase-caption">Different materials. One Bondtite.</span>
@@ -54,7 +54,7 @@ export function ProductPage() {
             { slug: "bondtite-deluxe", label: "Build", detail: "Wood adhesives" },
             { slug: "bondtite-fast-and-clear", label: "Repair", detail: "Epoxy adhesives" },
             { slug: "bondtite-quick", label: "Fix", detail: "Instant adhesives" }
-          ].map(item => { const product = catalogProducts.find(product => product.slug === item.slug); return product ? <Link key={item.slug} href={getProductPath(product)} className="range-browser__hero-product" aria-label={`Explore ${product.name}`}><ProductPack product={product} priority normalized /><span className="range-browser__hero-product-label">{item.label}</span><span className="range-browser__hero-product-detail">{item.detail}</span></Link> : null; })}</div>
+          ].map(item => { const product = products.find(product => product.slug === item.slug); return product ? <Link key={item.slug} href={getProductPath(product)} className="range-browser__hero-product" aria-label={`Explore ${product.name}`}><ProductPack product={product} priority normalized /><span className="range-browser__hero-product-label">{item.label}</span><span className="range-browser__hero-product-detail">{item.detail}</span></Link> : null; })}</div>
         </div>
     </div></header>
     <div className="container">
@@ -66,7 +66,7 @@ export function ProductPage() {
           <label>Material<select value={material} onChange={event => setMaterial(event.target.value)}>{materials.map(item => <option key={item}>{item}</option>)}</select></label>
           <label>Sort by<select value={sort} onChange={event => setSort(event.target.value)}><option>Recommended</option><option>A-Z</option></select></label>
         </div>
-        <div className="range-browser__results"><span role="status">{visibleProducts.length} of {catalogProducts.length} products</span>{(category !== "all" || application !== "all" || material !== "All materials" || query) && <button type="button" onClick={clearFilters}>Clear filters ×</button>}<span className="range-browser__range-note">{visibleProducts.length === catalogProducts.length ? "Showing complete range" : "Showing matching products"}</span></div>
+        <div className="range-browser__results"><span role="status">{visibleProducts.length} of {products.length} products</span>{(category !== "all" || application !== "all" || material !== "All materials" || query) && <button type="button" onClick={clearFilters}>Clear filters ×</button>}<span className="range-browser__range-note">{visibleProducts.length === products.length ? "Showing complete range" : "Showing matching products"}</span></div>
         {visibleProducts.length === 0 && <div className="range-browser__empty"><h2>No products found.</h2><p>Try another name or material, or clear your filters to see the full range.</p><button className="button" type="button" onClick={clearFilters}>Show all products</button></div>}
         <div ref={resultsMotion} className="range-browser__grid">
           {visibleProducts.map(product => <article className="catalog-card" key={product.id}>

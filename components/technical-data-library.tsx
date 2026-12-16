@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { TdsDownload } from "@/components/tds-download";
-import "@/app/technical-data-library.css";
+import "@/app/(site)/technical-data-library.css";
 
 export type DocumentProduct = { slug: string; name: string; category: string; categorySlug: string; chemistry: string; materials: string[]; href: string; available: boolean };
 const pageSize = 8;

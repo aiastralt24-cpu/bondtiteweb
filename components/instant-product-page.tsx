@@ -7,7 +7,7 @@ import { catalogProducts, getProductPath, type CatalogProduct, type ProductCateg
 import { instantStories, instantAlternatives, amazonProductUrl } from '@/lib/instant-products';
 import galleryImages from '@/lib/instant-gallery-images.json';
 import { productSpecifications } from '@/lib/product-specifications';
-import '@/app/instant-products.css';
+import '@/app/(site)/instant-products.css';
 
 export function InstantProductPage({product,category}:{product:CatalogProduct;category:ProductCategory}) {
  const story=instantStories[product.slug];

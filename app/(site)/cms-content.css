@@ -1,0 +1,19 @@
+.cms-page-sections {
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+
+.cms-page-sections section {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line, #dedbd3);
+}
+
+.cms-page-sections h2 {
+  margin: 0 0 1rem;
+}
+
+.cms-page-sections p,
+.cms-page-sections li {
+  line-height: 1.7;
+}

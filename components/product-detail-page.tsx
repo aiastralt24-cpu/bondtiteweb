@@ -12,7 +12,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { catalogProducts, getProductPath, type CatalogProduct, type ProductCategory } from "@/lib/products";
 import { formatPackSizes, productCardDescription } from "@/lib/product-format";
 
-export function ProductDetailPage({ category, product }: { category: ProductCategory; product: CatalogProduct }) {
+export function ProductDetailPage({ category, product, seoOverrides }: { category: ProductCategory; product: CatalogProduct; seoOverrides?: { h1Override?: string; leadOverride?: string } }) {
   if (instantStories[product.slug]) return <InstantProductPage product={product} category={category} />;
   const totalGem = product.slug === "bondtite-total-gem";
   const hydra = product.slug === "bondtite-hydra";
@@ -60,9 +60,9 @@ export function ProductDetailPage({ category, product }: { category: ProductCate
       <div className={`product-split__visual${product.galleryImages?.length ? " product-split__visual--gallery" : ""}`}>{product.galleryImages?.length ? <ProductGallery images={product.galleryImages} name={product.name} /> : <ProductPack product={product} priority normalized />}{totalGem&&<details className="total-gem-carton"><summary>View the 1.8 kg carton</summary><Image src="/assets/products/bondtite-total-gem-carton.png" alt="Bondtite Total Gem 1.8 kg outer carton" width={420} height={328} style={{maxWidth:"100%",height:"auto"}}/></details>}</div>
       <div className="product-split__content">
         <span className="mono">Bondtite · {hydra ? "Wood adhesive" : category.label}</span>
-        <h1 id="product-title">{product.label}</h1>
-        <p className="product-split__intro">{hydra ? "Fast-setting PVA wood adhesive with anti-bubble, cross-linked technology for furniture and joinery." : productCardDescription(product)}</p>
-        <div className="hydra-actions"><Link className="button button--primary" href={enquiry}>Enquire about this product</Link>{hasDownloadableTds(product.slug) ? <TdsDownload productName={product.label} productSlug={product.slug} /> : <Link className="button hydra-tds-button" href={`${enquiry}&request=technical-documentation`}>Request TDS / SDS</Link>}</div>
+          <h1 id="product-title">{seoOverrides?.h1Override || product.label}</h1>
+        <p className="product-split__intro">{seoOverrides?.leadOverride || (hydra ? "Fast-setting PVA wood adhesive with anti-bubble, cross-linked technology for furniture and joinery." : productCardDescription(product))}</p>
+        <div className="hydra-actions"><Link className="button button--primary" href={enquiry}>Enquire about this product</Link>{hasDownloadableTds(product.slug) || "cmsTdsPath" in product ? <TdsDownload productName={product.label} productSlug={product.slug} /> : <Link className="button hydra-tds-button" href={`${enquiry}&request=technical-documentation`}>Request TDS / SDS</Link>}</div>
       </div>
     </section>
     <ProductSectionNav sections={[

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProductPack } from "@/components/product-pack";
 import { catalogProducts, getProductPath } from "@/lib/products";
-import "@/app/featured-range.css";
+import "@/app/(site)/featured-range.css";
 
 const featured = ["bondtite-hydra", "bondtite-fast-and-clear", "bondtite-super-strength", "bondtite-quick"]
   .flatMap(slug => catalogProducts.filter(product => product.slug === slug));

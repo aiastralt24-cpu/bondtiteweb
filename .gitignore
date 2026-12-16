@@ -8,6 +8,10 @@ test-results/
 .env*.local
 
 .data/
+private/cms-documents/
+public/media/
+payload-types.ts
+.DS_Store
 
 .next-leads-test/
 

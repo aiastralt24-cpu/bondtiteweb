@@ -28,6 +28,7 @@ export function ProductPack({
         <Image src={product.image} alt={product.imageAlt} width={bounds.width} height={bounds.height}
           priority={priority} loading={priority ? "eager" : "lazy"}
           sizes="(max-width: 700px) 70vw, 400px"
+          unoptimized={product.image.startsWith("http")}
           style={{ width: `${bounds.width / width * 100}%`, height: `${bounds.height / height * 100}%`, left: `${-left / width * 100}%`, top: `${-top / height * 100}%` }} />
       </span>
     </span>;
@@ -41,6 +42,7 @@ export function ProductPack({
         fill
         loading={priority ? "eager" : "lazy"}
         priority={priority}
+        unoptimized={product.image.startsWith("http")}
         sizes={priority ? "(max-width: 700px) 80vw, 40vw" : "(max-width: 700px) 44vw, 280px"}
       />
     </span>
