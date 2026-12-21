@@ -4,6 +4,7 @@ import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
+import { totpPlugin } from "@purposeinplay/payload-totp";
 import sharp from "sharp";
 import { buildConfig } from "payload";
 import { ChangeLog } from "./cms/collections/ChangeLog";
@@ -23,6 +24,7 @@ const buildPhase = process.env.NEXT_PHASE === "phase-production-build";
 const databaseURL = process.env.DATABASE_URL;
 const usePostgres = Boolean(databaseURL?.startsWith("postgres"));
 const s3Enabled = Boolean(process.env.S3_BUCKET && process.env.S3_REGION);
+const totpKey = process.env.TOTP_ENCRYPTION_KEY || "";
 
 if (production && !buildPhase && !usePostgres) {
   throw new Error("Set DATABASE_URL to a persistent PostgreSQL database before deploying Payload CMS.");
@@ -30,6 +32,18 @@ if (production && !buildPhase && !usePostgres) {
 
 if (production && !buildPhase && !process.env.PAYLOAD_SECRET) {
   throw new Error("Set PAYLOAD_SECRET before deploying Payload CMS.");
+}
+
+if (production && !buildPhase && !/^[a-f\d]{64}$/i.test(totpKey)) {
+  throw new Error("Set TOTP_ENCRYPTION_KEY to a 64-character hex value before deploying Payload CMS.");
+}
+
+if (production && !buildPhase && !process.env.NEXT_PUBLIC_SERVER_URL) {
+  throw new Error("Set NEXT_PUBLIC_SERVER_URL to the canonical public site origin before deploying Payload CMS.");
+}
+
+if (production && !buildPhase && !s3Enabled) {
+  throw new Error("Set S3_BUCKET and S3_REGION for durable Payload image storage before deploying.");
 }
 
 export default buildConfig({
@@ -42,6 +56,18 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname, "app/(payload)/cms"),
       importMapFile: path.resolve(dirname, "app/(payload)/cms/importMap.js"),
+    },
+    components: {
+      graphics: {
+        Logo: "@/components/payload/CMSBrand#CMSLogo",
+        Icon: "@/components/payload/CMSBrand#CMSIcon",
+      },
+      beforeDashboard: ["@/components/payload/CMSDashboardIntro"],
+      afterNavLinks: ["@/components/payload/CMSNavLinks"],
+      views: {
+        pageAudit: { Component: "@/components/payload/PageAudit#PageAudit", path: "/page-audit", exact: true, meta: { title: "Page and media audit" } },
+        seoTools: { Component: "@/components/payload/SEOTools#SEOTools", path: "/seo-tools", exact: true, meta: { title: "SEO tools" } },
+      },
     },
     meta: { titleSuffix: " | Bondtite CMS", title: "Bondtite CMS" },
   },
@@ -57,6 +83,7 @@ export default buildConfig({
     ? postgresAdapter({ pool: { connectionString: databaseURL! } })
     : sqliteAdapter({ client: { url: databaseURL || `file:${path.resolve(dirname, ".data/payload.sqlite")}` }, wal: true }),
   plugins: [
+    totpPlugin({ authCollectionSlug: Users.slug, issuer: "Bondtite CMS", forceSetup: true, enforceApiAccess: true }),
     s3Storage({
       enabled: s3Enabled,
       collections: { media: true },

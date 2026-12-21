@@ -21,6 +21,14 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { CMSIcon as CMSIcon_807831180e5fdbd431847379aaec6583 } from '@/components/payload/CMSBrand'
+import { CMSLogo as CMSLogo_807831180e5fdbd431847379aaec6583 } from '@/components/payload/CMSBrand'
+import { default as default_8abfb9fce30d912d4622982de4377aa8 } from '@/components/payload/CMSNavLinks'
+import { default as default_ff92246266da898e4d56c4199f9b1445 } from '@/components/payload/CMSDashboardIntro'
+import { PageAudit as PageAudit_927da58630f6059673512315061ba823 } from '@/components/payload/PageAudit'
+import { SEOTools as SEOTools_07391070d632494e097f2324aeab29c9 } from '@/components/payload/SEOTools'
+import { VerifyTOTPView as VerifyTOTPView_8b072bd6697d9d1653840d990e56ff13 } from '@purposeinplay/payload-totp/client'
+import { SetupTOTPView as SetupTOTPView_8b072bd6697d9d1653840d990e56ff13 } from '@purposeinplay/payload-totp/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -49,6 +57,14 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/payload/CMSBrand#CMSIcon": CMSIcon_807831180e5fdbd431847379aaec6583,
+  "@/components/payload/CMSBrand#CMSLogo": CMSLogo_807831180e5fdbd431847379aaec6583,
+  "@/components/payload/CMSNavLinks#default": default_8abfb9fce30d912d4622982de4377aa8,
+  "@/components/payload/CMSDashboardIntro#default": default_ff92246266da898e4d56c4199f9b1445,
+  "@/components/payload/PageAudit#PageAudit": PageAudit_927da58630f6059673512315061ba823,
+  "@/components/payload/SEOTools#SEOTools": SEOTools_07391070d632494e097f2324aeab29c9,
+  "@purposeinplay/payload-totp/client#VerifyTOTPView": VerifyTOTPView_8b072bd6697d9d1653840d990e56ff13,
+  "@purposeinplay/payload-totp/client#SetupTOTPView": SetupTOTPView_8b072bd6697d9d1653840d990e56ff13,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }
