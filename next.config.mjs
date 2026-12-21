@@ -4,7 +4,7 @@ const nextConfig = {
   agentRules: false,
   distDir: process.env.NEXT_BUILD_DIR || ".next",
   outputFileTracingIncludes: {
-    "/api/tds": ["./private/documents/*-tds.pdf"]
+    "/api/tds": ["./private/documents/*-tds.pdf", "./private/cms-documents/*.pdf"]
   },
   async redirects() {
     return [{source:'/products/epoxy-adhesives/bondtite-uniweld',destination:'/products/acrylic-adhesives/bondtite-uniweld',permanent:true}];

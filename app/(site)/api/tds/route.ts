@@ -24,7 +24,9 @@ export async function POST(request:Request){
     const filename=path.basename(document?.file ?? cmsDocument?.filename ?? "");
     if(!filename)throw new HttpError(400,'Invalid document.');
     if(filename!==document?.file&&filename!==cmsDocument?.filename)throw new HttpError(400,'Invalid document.');
-    const file=await readFile(path.join(process.cwd(),document?'private/documents':'private/cms-documents',filename));
+    const file=document
+      ? await readFile(path.join(process.cwd(),'private/documents',filename))
+      : await readFile(path.join(process.cwd(),'private/cms-documents',filename));
     saveLead({name:data.name.trim(),mobile:data.mobile,topic:'Technical document request',product:product.label,message:product.label+' TDS download',source:'tds',form_name:'TDS download form',source_page:sourcePage(request,data.source_page)},key);
     return new Response(file,{headers:{'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="${filename}"`,'Cache-Control':'no-store'}});
   }catch(error){

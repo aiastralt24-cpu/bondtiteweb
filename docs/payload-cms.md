@@ -36,6 +36,6 @@ Open **Solutions** to create or edit an application guide. Add an introduction, 
 
 Products and solutions have drafts and version history. Editors cannot publish; administrators can publish and delete. CMS edits are recorded in **Change Log**. Page SEO and static-media records are saved directly.
 
-Production requires `PAYLOAD_SECRET`, a persistent PostgreSQL `DATABASE_URL`, and durable image storage. S3-compatible storage is supported for images through the `S3_*` settings in `.env.example`. Keep private TDS uploads on a persistent private filesystem mount; do not expose that directory as a public static folder. The deployment must run a compatible Node.js version. The Payload SQLite database and uploaded files are local-development storage only.
+Production builds do not query a CMS database or bake local CMS records into the build output. Production runtime requires `PAYLOAD_SECRET`, a persistent PostgreSQL `DATABASE_URL`, and durable image storage. S3-compatible storage is supported for images through the `S3_*` settings in `.env.example`. Keep private TDS uploads on a persistent private filesystem mount; do not expose that directory as a public static folder. The deployment must run a compatible Node.js version. The Payload SQLite database and uploaded files are local-development storage only.
 
 Payload replaces Sanity as the website's CMS. The homepage's existing editorial composition and other fixed site sections remain template-managed; this is not a free-form page builder.

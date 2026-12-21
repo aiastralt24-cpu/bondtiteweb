@@ -19,21 +19,24 @@ import { Users } from "./cms/collections/Users";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const production = process.env.NODE_ENV === "production";
+const buildPhase = process.env.NEXT_PHASE === "phase-production-build";
 const databaseURL = process.env.DATABASE_URL;
 const usePostgres = Boolean(databaseURL?.startsWith("postgres"));
 const s3Enabled = Boolean(process.env.S3_BUCKET && process.env.S3_REGION);
 
-if (production && !usePostgres) {
+if (production && !buildPhase && !usePostgres) {
   throw new Error("Set DATABASE_URL to a persistent PostgreSQL database before deploying Payload CMS.");
 }
 
-if (production && !process.env.PAYLOAD_SECRET) {
+if (production && !buildPhase && !process.env.PAYLOAD_SECRET) {
   throw new Error("Set PAYLOAD_SECRET before deploying Payload CMS.");
 }
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
-  secret: process.env.PAYLOAD_SECRET || "local-development-only-change-before-deploy-573da7a62b2c",
+  secret: process.env.PAYLOAD_SECRET || (buildPhase
+    ? "build-only-placeholder-secret-not-valid-at-runtime"
+    : "local-development-only-change-before-deploy-573da7a62b2c"),
   admin: {
     user: Users.slug,
     importMap: {
