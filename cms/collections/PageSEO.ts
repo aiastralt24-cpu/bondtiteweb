@@ -14,6 +14,7 @@ const revalidateSeo = async ({ doc }: { doc: Record<string, any> }) => {
 
 export const PageSEO: CollectionConfig = {
   slug: "page-seo",
+  labels: { singular: "Page SEO", plural: "Page SEO" },
   admin: { useAsTitle: "path", defaultColumns: ["path", "searchTitle", "noIndex", "updatedAt"], group: "SEO" },
   access: { read: () => true, create: isEditor, update: isEditor, delete: ({ req }) => req.user?.role === "admin" },
   hooks: { afterChange: [recordChange("page-seo"), revalidateSeo] },
